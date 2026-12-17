@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS — User Personas & Empathy Map</title>
+<style>
+:root{--navy:#102d40;--teal:#20b7a5;--mint:#a7f3d0;--ink:#193244;--muted:#617484;--bg:#f2f7fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Arial,sans-serif}
+header{background:linear-gradient(120deg,#10283c,#16495b);color:white;padding:42px max(5vw,24px)}
+header small{color:var(--mint);letter-spacing:.16em;font-weight:bold}h1{font-size:38px;margin:8px 0}
+header p{max-width:780px;color:#d4e5ed}main{max-width:1180px;margin:28px auto;padding:0 20px}
+h2{font-size:23px;margin:30px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:white;border-radius:16px;padding:22px;box-shadow:0 8px 24px #15384b0d;border:1px solid #e2ebef}
+.tag{color:#087f75;background:#e5f7f3;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.role{color:var(--muted);margin:0 0 15px}dt{font-weight:bold;color:#087f75;margin-top:12px}dd{margin:2px 0 0;color:#465d6d}
+.note{background:#e8f5f3;border-left:4px solid var(--teal);padding:14px 18px;border-radius:8px}
+.empathy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.empathy .card{border-top:4px solid var(--teal)}.empathy h3{margin:0 0 8px;color:#087f75;font-size:14px}
+table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #e2ebef;vertical-align:top}th{background:#e5f7f3;color:#087f75}
+footer{max-width:1180px;margin:30px auto;padding:20px;color:var(--muted);font-size:13px}
+@media(max-width:760px){.empathy{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:30px}}
+@media(max-width:520px){.empathy{grid-template-columns:1fr}}
+</style></head><body>
+<header><small>ATLAS · UI/UX DESIGN · LAB 02</small><h1>User Personas & Empathy Map</h1>
+<p>Навчальний UX-артефакт для проєкту ATLAS — вебзастосунку для формування, перегляду й організації університетського розкладу.</p></header>
+<main>
+<div class="note"><b>Методологічна примітка.</b> Персони та приклади поведінки є навчальними проєктними гіпотезами, а не результатами реальних інтерв’ю. MEQ-показники не використовуються як медичні або діагностичні дані.</div>
+<h2>01 / Персони користувачів</h2>
+<div class="grid">
+<article class="card"><span class="tag">PRIMARY PERSONA</span><h2>Олена Василівна</h2><p class="role">Диспетчер навчального відділу · 38 років</p><dl>
+<dt>Контекст</dt><dd>Координує розклад кількох академічних груп, викладачів та аудиторій; працює з таблицями й електронними документами.</dd>
+<dt>Цілі</dt><dd>Сформувати узгоджений розклад, швидко знаходити накладки, безпечно погоджувати зміни.</dd>
+<dt>Потреби</dt><dd>Єдиний огляд ресурсів, фільтри, зрозумілі пояснення конфліктів, попередній перегляд змін.</dd>
+<dt>Больові точки</dt><dd>Ручна звірка даних, дублювання інформації, ризик створити нову накладку під час перенесення.</dd>
+<dt>Сценарій</dt><dd>Перевіряє вихідні дані → формує чернетку → усуває конфлікти → затверджує й публікує розклад.</dd>
+</dl></article>
+<article class="card"><span class="tag">SECONDARY PERSONA</span><h2>Андрій Коваленко</h2><p class="role">Викладач університету · 42 роки</p><dl>
+<dt>Контекст</dt><dd>Проводить лекції та практичні заняття, планує консультації й власне робоче навантаження.</dd>
+<dt>Цілі</dt><dd>Бачити актуальний персональний розклад і завчасно дізнаватися про зміни.</dd>
+<dt>Потреби</dt><dd>Тижневий календар, фільтр за власним ім’ям, чіткі дані про час і аудиторію.</dd>
+<dt>Больові точки</dt><dd>Пізні повідомлення, різні версії файлів, незручний пошук замін.</dd>
+<dt>Сценарій</dt><dd>Відкриває персональний календар → перевіряє заняття → переглядає сповіщення про зміни.</dd>
+</dl></article>
+<article class="card"><span class="tag">END USER</span><h2>Марія Гнатюк</h2><p class="role">Студентка 2 курсу · 20 років</p><dl>
+<dt>Контекст</dt><dd>Переважно користується смартфоном, поєднує навчання з самостійною роботою.</dd>
+<dt>Цілі</dt><dd>Швидко знайти найближчу пару, аудиторію та актуальні зміни в розкладі своєї групи.</dd>
+<dt>Потреби</dt><dd>Мобільний інтерфейс, екран «Сьогодні», помітні оновлення й прості назви аудиторій.</dd>
+<dt>Больові точки</dt><dd>Розклад у різних чатах і файлах, непомітні оновлення, зайві кроки пошуку.</dd>
+<dt>Сценарій</dt><dd>Обирає групу → переглядає сьогоднішні заняття → перевіряє час, аудиторію та повідомлення.</dd>
+</dl></article></div>
+<h2>02 / Карта емпатії — первинна персона</h2>
+<div class="empathy">
+<div class="card"><h3>КАЖЕ</h3>«Мені потрібно одразу бачити, де виник конфлікт». «Зміни мають бути зрозумілими всім учасникам».</div>
+<div class="card"><h3>ДУМАЄ</h3>«Чи не створить перенесення нову накладку?» «Чи всі отримають актуальну інформацію?»</div>
+<div class="card"><h3>РОБИТЬ</h3>Перевіряє таблиці, фільтрує групи й аудиторії, узгоджує заміни та повідомляє учасників.</div>
+<div class="card"><h3>ВІДЧУВАЄ</h3>Відповідальність і напруження під час термінових змін; страх помилки; полегшення після узгодження.</div>
+<div class="card"><h3>БАЧИТЬ</h3>Розклад груп, викладачів і аудиторій; таблиці з даними; повідомлення про зміни; можливі накладки.</div>
+<div class="card"><h3>ЧУЄ</h3>Запити від викладачів і навчального відділу; уточнення від кафедр; скарги на незручний час.</div>
+</div>
+<h2>03 / Антиперсона</h2><div class="card"><b>Вадим, 34 роки — представник сторонньої комерційної організації.</b>
+<p>Прагне використовувати систему для погодинного продажу або оренди університетських аудиторій. Це виходить за межі призначення ATLAS: продукт орієнтований на організацію навчального процесу, а не на комерційну оренду приміщень.</p></div>
+<h2>04 / User Journey Map — диспетчер</h2>
+<table><thead><tr><th>Етап</th><th>Дії</th><th>Проблема</th><th>Рішення ATLAS</th></tr></thead><tbody>
+<tr><td>Збір даних</td><td>Завантажує списки груп, викладачів, дисциплін та аудиторій.</td><td>Різні формати й помилки у вихідних даних.</td><td>Майстер імпорту, шаблони та перевірка обов’язкових полів.</td></tr>
+<tr><td>Автогенерація</td><td>Запускає формування чернетки розкладу.</td><td>Незрозумілий статус процесу та причини рекомендацій.</td><td>Індикатор прогресу й коротке пояснення результату.</td></tr>
+<tr><td>Усунення конфліктів</td><td>Переглядає накладки та обирає альтернативи.</td><td>Ризик створити новий конфлікт.</td><td>Підсвічування конфліктів, перевірка сумісності та попередній перегляд.</td></tr>
+<tr><td>Публікація</td><td>Затверджує, експортує та повідомляє учасників.</td><td>Ручна розсилка й ризик пропустити користувачів.</td><td>Підтвердження, експорт і повідомлення про оновлення.</td></tr>
+</tbody></table>
+<h2>05 / UX/UI-вимоги</h2><div class="card"><ol>
+<li>Фільтри за групою, викладачем, дисципліною та аудиторією.</li>
+<li>Візуальне позначення конфліктних слотів із поясненням причини.</li>
+<li>Пояснення до автоматичних рекомендацій.</li>
+<li>Попередній перегляд змін і можливість скасування.</li>
+<li>Відображення часу останнього оновлення та журналу змін.</li>
+<li>Адаптивний мобільний перегляд персонального розкладу.</li>
+<li>Помітні повідомлення про зміну часу або аудиторії.</li>
+</ol></div>
+</main><footer>ATLAS · Навчальний UX-артефакт · Практична робота №2 · 2026</footer></body></html>
