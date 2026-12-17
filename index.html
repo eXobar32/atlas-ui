@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1e33">
+  <title>ATLAS — Університетський розклад</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="splash" id="splash" aria-label="Екран-заставка">
+    <div class="splash-glow"></div>
+    <div class="brand-mark large"><span class="orbit"></span><span class="letter">A</span><span class="calendar">▦</span></div>
+    <div class="brand-name">ATLAS</div>
+    <p>Інтелектуальна система університетського розкладу</p>
+    <div class="loader"><span></span></div>
+    <small>ПЛАНУЙ РОЗУМНО · НАВЧАЙСЯ ЕФЕКТИВНО</small>
+  </section>
+
+  <div class="app hidden" id="app">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home"><span class="brand-mark"><span class="orbit"></span><span class="letter">A</span><span class="calendar">▦</span></span><b>ATLAS</b></a>
+      <div class="side-label">РОБОЧИЙ ПРОСТІР</div>
+      <button class="nav active" data-page="home">⌂ <span>Головна</span></button>
+      <button class="nav" data-page="schedule">▦ <span>Розклад</span></button>
+      <button class="nav" data-page="about">ⓘ <span>Про застосунок</span></button>
+      <div class="sidebar-bottom"><div class="avatar">КА</div><div><b>Кирило Андріанов</b><small>Студент · 621П</small></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">ПОНЕДІЛОК, 16 БЕРЕЗНЯ</span><h1 id="page-title">Вітаємо, Кирило 👋</h1></div>
+        <div class="top-actions"><span class="status"><i></i> Система працює</span><button class="icon-btn" aria-label="Сповіщення">♧</button><div class="avatar">КА</div></div>
+      </header>
+
+      <section class="page" id="home-page">
+        <div class="hero">
+          <div><span class="pill">ВАШ НАВЧАЛЬНИЙ ПРОСТІР</span><h2>Ваш час —<br><em>ваш ресурс.</em></h2><p>Переглядайте заняття, плануйте день і тримайте навчання під контролем.</p><button class="primary" data-page="schedule">Переглянути розклад <b>→</b></button></div>
+          <div class="hero-art"><div class="orbit-ring"></div><div class="hero-a">A</div><div class="mini-calendar">▦<small>16</small></div><div class="floating f1">✓ Баланс</div><div class="floating f2">◷ Час під контролем</div></div>
+        </div>
+        <div class="section-head"><div><span class="eyebrow">ВАШ ДЕНЬ</span><h2>Огляд розкладу</h2></div><button class="text-btn" data-page="schedule">Увесь розклад →</button></div>
+        <div class="stats">
+          <article class="stat"><span class="stat-icon">▦</span><small>Занять сьогодні</small><strong>4</strong><span class="muted">за вашим планом</span></article>
+          <article class="stat"><span class="stat-icon">◷</span><small>Наступне заняття</small><strong>10:10</strong><span class="muted">через 35 хвилин</span></article>
+          <article class="stat"><span class="stat-icon">⌂</span><small>Аудиторія</small><strong>305</strong><span class="muted">корпус навчального центру</span></article>
+        </div>
+        <div class="section-head"><div><span class="eyebrow">ПОНЕДІЛОК · 16 БЕРЕЗНЯ</span><h2>Найближчі заняття</h2></div></div>
+        <div class="lesson-list">
+          <div class="lesson"><time>08:30</time><div class="lesson-color teal"></div><div class="lesson-info"><b>Алгоритми та структури даних</b><small>Лекція · ауд. 318</small></div><span class="tag">Завершено</span></div>
+          <div class="lesson"><time>10:10</time><div class="lesson-color blue"></div><div class="lesson-info"><b>UI/UX дизайн</b><small>Практичне заняття · ауд. 305</small></div><span class="tag current">Далі</span></div>
+          <div class="lesson"><time>12:00</time><div class="lesson-color purple"></div><div class="lesson-info"><b>Бази даних</b><small>Лекція · ауд. 300</small></div><span class="tag">Заплановано</span></div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="schedule-page">
+        <div class="section-head schedule-head"><div><span class="eyebrow">НАВЧАЛЬНИЙ ПЛАН</span><h2>Розклад занять</h2><p class="muted">Демонстраційний тижневий розклад групи 621П.</p></div><div class="week-switch"><button id="prev-week">←</button><b id="week-label">16–20 березня</b><button id="next-week">→</button></div></div>
+        <div class="calendar-wrap"><table class="calendar-table"><thead><tr><th>Час</th><th>Пн<br><small>16.03</small></th><th>Вт<br><small>17.03</small></th><th>Ср<br><small>18.03</small></th><th>Чт<br><small>19.03</small></th><th>Пт<br><small>20.03</small></th></tr></thead><tbody>
+          <tr><th>08:30</th><td><div class="class teal-bg">Алгоритми та структури даних<small>ауд. 318</small></div></td><td></td><td><div class="class blue-bg">Бази даних<small>ауд. 300</small></div></td><td></td><td><div class="class purple-bg">ООП<small>ауд. 218</small></div></td></tr>
+          <tr><th>10:10</th><td><div class="class blue-bg">UI/UX дизайн<small>ауд. 305</small></div></td><td><div class="class teal-bg">Вебтехнології<small>ауд. 303</small></div></td><td></td><td><div class="class purple-bg">Англійська мова<small>ауд. 201</small></div></td><td></td></tr>
+          <tr><th>12:00</th><td><div class="class purple-bg">Бази даних<small>ауд. 300</small></div></td><td></td><td><div class="class teal-bg">Тестування ПЗ<small>ауд. 307</small></div></td><td></td><td><div class="class blue-bg">Вебтехнології<small>ауд. 303</small></div></td></tr>
+          <tr><th>13:45</th><td></td><td><div class="class blue-bg">ООП<small>ауд. 218</small></div></td><td></td><td><div class="class teal-bg">Алгоритми<small>ауд. 318</small></div></td><td></td></tr>
+        </tbody></table></div>
+        <p class="note">* Дані в календарі демонстраційні та призначені для показу інтерфейсу.</p>
+      </section>
+
+      <section class="page hidden" id="about-page">
+        <div class="about-hero"><div class="brand-mark about-mark"><span class="orbit"></span><span class="letter">A</span><span class="calendar">▦</span></div><span class="eyebrow">ПРО ПРОЄКТ</span><h2>ATLAS</h2><p>Інтелектуальна система формування та перегляду університетського розкладу.</p><span class="version">Версія 1.0 · Навчальний прототип</span></div>
+        <div class="about-grid"><article class="about-card"><span>◷</span><h3>Наша мета</h3><p>Зробити планування навчального процесу зрозумілим, структурованим і доступним для студентів та викладачів.</p></article><article class="about-card"><span>✦</span><h3>Можливості</h3><p>Перегляд розкладу, швидкий доступ до інформації про заняття та зручна навігація між основними розділами.</p></article><article class="about-card"><span>⌘</span><h3>Для кого</h3><p>Для студентів, викладачів і працівників навчального відділу закладу вищої освіти.</p></article></div>
+        <div class="credits"><b>Навчальний проєкт</b><span>Виконавець: Андріанов Кирило · Група 621П · 2 курс</span><span>Дисципліна: UI/UX дизайн · ХАІ · 2026</span></div>
+      </section>
+      <footer>© 2026 ATLAS · Навчальний UI/UX прототип <span>Створено для практичної роботи №1</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
