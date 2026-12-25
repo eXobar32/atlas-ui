@@ -1,0 +1,47 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ATLAS · Макети 04</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182128;background:#f2f4f5;font:16px/1.4 Arial,sans-serif}button,select{font:inherit;font-weight:600;cursor:pointer;color:inherit;background:white;border:1px solid #aeb8bf;border-radius:8px;min-height:48px;padding:8px 16px}button:hover,button:focus-visible,select:focus-visible{outline:3px solid #84929b;outline-offset:1px}button:disabled{opacity:.55;cursor:default}.dark,button[aria-pressed=true]{background:#182128;color:white;border-color:#182128}
+header{background:#fff;border-bottom:1px solid #ccd3d7}header>div,main,#grid{width:calc(100% - 96px);max-width:1344px;margin:auto}header>div,.row,nav{display:flex;align-items:center;gap:8px;justify-content:space-between}header>div{height:80px}header strong{letter-spacing:4px;font-size:23px}nav button{border:0}.layout,#grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}#grid{display:none;pointer-events:none;position:fixed;inset:0;z-index:5;height:100vh}#grid i{background:#5b709320;border-inline:1px solid #58739966}#grid.active{display:grid}
+main{padding:32px 0}h1,h2,p{margin:0}h1{font-size:36px;letter-spacing:-1px;line-height:1.2;margin:8px 0 24px}h2{font-size:22px;margin-bottom:16px}small,.muted{color:#50606a}small{font-size:14px}label,small{display:block}section{grid-column:span 4;border-radius:12px;background:white;box-shadow:0 0 0 1px #ccd3d7;padding:24px}.wide{grid-column:span 8}.full{grid-column:span 12}.big{font-size:40px;font-weight:bold;margin:8px 0}article{padding:16px 0;border-top:1px solid #d5dadf}article:last-child{padding-bottom:0}article small{margin-top:8px}.alert{background:repeating-linear-gradient(135deg,#e1e6e9,#e1e6e9 4px,#f1f3f5 4px,#f1f3f5 10px);border:2px solid #27333b}.tag{display:inline-block;font-size:14px;font-weight:bold;background:#e6eaed;border-radius:5px;padding:4px 8px}.week{display:grid;grid-template-columns:80px repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}.slot{min-height:56px;padding:8px;background:#e9edf0;border-radius:6px;line-height:1.2}.slot small{margin-top:4px}.empty{background:#f8f9fa;border:1px dashed #c9cfd2}.time{align-self:center;font-weight:bold}.week button{text-align:left;padding:8px}.days{display:none}.sp{margin:16px 0}.bottom{margin-top:24px}.side{display:flex;flex-direction:column;justify-content:space-between;gap:16px}.side button{width:100%}dialog{border:none;border-radius:16px;padding:32px;width:min(528px,calc(100% - 32px));color:inherit}dialog::backdrop{background:#16222ea6}select{width:100%;margin-top:8px}dialog label{margin:16px 0}dialog h2{margin:8px 0}dialog p{margin:8px 0}footer{margin-top:24px;font-size:14px;color:#51616d}.summary{padding:16px;border:1px solid #a4afb7;border-radius:8px;background:#f2f5f6}
+@media(max-width:900px){header>div,main,#grid{width:calc(100% - 32px)}header>div{height:auto;flex-wrap:wrap;padding:8px 0}nav{order:3;width:100%}nav button,.days button{padding:8px;flex:1;font-size:14px}header strong{font-size:19px}main{padding:16px 0}h1{font-size:27px;margin-bottom:16px}h2{font-size:20px}.layout,#grid{grid-template-columns:1fr;gap:16px}#grid i:not(:first-child){display:none}section,.wide,.full{padding:16px;grid-column:1}.big{font-size:26px;margin:0}.metric{display:flex;align-items:center;justify-content:space-between}.metric small{display:none}.week{grid-template-columns:56px minmax(0,1fr)}.days{display:flex;gap:8px;margin-bottom:16px}.row{flex-wrap:wrap}dialog{padding:20px}dialog button{font-size:14px;padding:8px}article button{width:100%}.slot.empty{min-height:40px}.row small{font-size:13px}}
+</style>
+<header><div><strong>△ ATLAS</strong><nav><button onclick="go(0)">Огляд</button><button onclick="go(1)">Розклад</button><button onclick="go(2)">Аудиторія</button></nav><button id="toggle" aria-pressed="false" onclick="this.setAttribute('aria-pressed',document.querySelector('#grid').classList.toggle('active'))">▥ Сітка</button></div></header>
+<main></main><div id="grid" aria-hidden="true"></div>
+<dialog aria-labelledby="modal"><small>621П　/　Понеділок · 10:45</small><h2 id="modal">Заміна аудиторії</h2><p>UI/UX дизайн · 26 студентів</p><div class="summary sp">Аудиторія 305 зайнята групою 622П. Час заняття можна зберегти.</div>
+<label>Нова аудиторія<select onchange="preview()"><option value="307">307 · 32 місця · вільна</option><option value="310">310 · 20 місць · вільна</option><option value="305">305 · 32 місця · зайнята</option></select></label>
+<p id="result" aria-live="polite"></p><div class="row bottom"><button onclick="dlg.close()">Скасувати</button><button class="dark" id="save" onclick="applyRoom()">Зберегти заміну</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s),dlg=$('dialog'),mq=matchMedia('(max-width:900px)');
+$('#grid').innerHTML='<i></i>'.repeat(12);
+let page=0,day=0,done=false;
+const days=['Пн','Вт','Ср','Чт','Пт'],times=['09:00','10:45','12:30','14:15','16:00','17:45','19:30','21:15'];
+const data=[['Алгоритми · 302','UI/UX дизайн','Мережі · 304'],['Англійська · 206','Фізика · 214',null,'ООП · 208'],[null,'Бази даних · 201','Математика · 210'],['Право · 104',null,'Алгоритми · 302','Англійська · 206'],[null,'ООП · 208','Мережі · 304']];
+function go(n){page=n;draw();scrollTo(0,0)}
+function draw(){
+document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===page));
+let status=done?'Заміна збережена':'Конфлікт аудиторій',room=done?'307':'305';
+let action=done?'<button onclick="go(1)">До розкладу →</button>':'<button class="dark" onclick="openForm()">Замінити аудиторію</button>';
+let html='<small>СЕМЕСТР 03　/　ГРУПА 621П　/　ТИЖДЕНЬ 12</small><h1>'+['Огляд тижня','Розклад занять','Аудиторія 307'][page]+'</h1><div class="layout">';
+if(page===0){
+html+=['Заняття','Конфлікти','Вікна між парами'].map((t,i)=>'<section class="metric"><b>'+t+'</b><div class="big">'+[13,done?0:1,2][i]+'</div><small>'+['Понеділок — п’ятниця',done?'Розклад узгоджено':'Потрібна заміна','Вівторок і четвер'][i]+'</small></section>').join('');
+html+=`<section class="wide"><div class="row"><h2>Понеділок</h2><span class="tag">Чернетка</span></div>
+<article><b>09:00　 Алгоритми</b><small>Аудиторія 302 · лекція</small></article>
+<article class="row"><div><b>10:45　 UI/UX дизайн</b><small>Аудиторія ${room} · ${status}</small></div><button onclick="go(2)">Аудиторія 307 →</button></article>
+<article><b>12:30　 Мережі</b><small>Аудиторія 304 · лекція</small></article></section>
+<section class="side"><div><h2>${status}</h2><p>${done?'Група 621П переходить до аудиторії 307. Час заняття залишився без змін.':'О 10:45 аудиторія 305 вже зайнята групою 622П. Поруч вільна аудиторія 307 на 32 місця.'}</p></div>${action}<button onclick="day=0;go(1)">Розклад на тиждень →</button></section>`
+}
+if(page===1){
+let cols=mq.matches?[day]:[0,1,2,3,4];
+html+='<section class="full"><div class="days">'+days.map((d,i)=>`<button aria-pressed="${day===i}" onclick="day=${i};draw()">${d}</button>`).join('')+'</div><div class="week"><b>Час</b>'+cols.map(i=>'<b>'+days[i]+'</b>').join('');
+times.forEach((t,j)=>{html+='<div class="time">'+t+'</div>';for(let i of cols){
+let x=data[i][j];html+=i===0&&j===1?`<button class="${done?'':'alert'}" onclick="${done?'go(2)':'openForm()'}">UI/UX · ${room}<small>${done?'Збережено':'! Конфлікт'} →</small></button>`:x?`<div class="slot"><b>${x}</b><small>MEQ · ${j<2?'ранковий':'проміжний'}</small></div>`:'<div class="slot empty" aria-label="Без заняття"></div>'
+}});
+html+='</div><small class="sp">MEQ — умовний хронотип викладача. Штрихування позначає накладку.</small></section>'}
+if(page===2)html+=`<section class="wide"><h2>Зайнятість у понеділок</h2>${['Група 620П',done?'Група 621П':'Вільна для 621П','Група 623П','Вільна'].map((v,i)=>`<article class="row"><b>${times[i]}</b><span class="tag">${v}</span></article>`).join('')}<small class="bottom" style="display:block">Показано перші чотири пари</small></section>
+<section class="side"><div><h2>Умови для заняття</h2><p>Корпус 3 · поверх 3</p><p class="sp">32 місця для 26 студентів<br>Проєктор і дошка</p><div class="summary">10:45 · ${done?'Закріплено за групою 621П':'Вільна, є 6 запасних місць'}</div></div>${action}</section>`;
+$('main').innerHTML=html+'</div><footer class="row">ATLAS　/　Навчальний макет 04 <button onclick="done=false;day=0;go(0)">Скинути зміни</button></footer>'}
+function openForm(){$('select').value='307';preview();dlg.showModal()}
+function preview(){let r=$('select').value;$('#save').disabled=r!=='307';$('#result').textContent=r==='307'?'305 → 307 · Час і група без змін.':r==='310'?'Бракує 6 місць. Оберіть більшу аудиторію.':'Аудиторія зайнята. Оберіть іншу.'}
+function applyRoom(){if($('select').value!=='307')return;done=true;day=0;dlg.close();go(1)}
+mq.addEventListener('change',draw);draw()
+</script></html>
